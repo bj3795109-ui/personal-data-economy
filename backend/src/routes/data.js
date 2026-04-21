@@ -21,10 +21,13 @@ router.post("/upload", requireAuth, async (req, res) => {
     }
     const report = privacyReport(category, payload);
     const anonymized = await anonymize(category, payload);
-    const cid = await storeEncrypted(walletAddress, category, anonymized);
+    const cid = await storeEncrypted(walletAddress, category, { kind: "structured", raw: payload, anonymized });
     const summary = summarizeInsight(category, anonymized);
     res.json({ cid, category, summary, privacy: report.pii });
   } catch (e) {
+    if (e.message.includes("Duplicate data")) {
+      return res.status(409).json({ error: "Duplicate data: This information has already been uploaded." });
+    }
     res.status(500).json({ error: e.message });
   }
 });
@@ -52,6 +55,9 @@ router.post("/upload-media", requireAuth, upload.single("file"), async (req, res
       size: req.file.size,
     });
   } catch (e) {
+    if (e.message.includes("Duplicate media")) {
+      return res.status(409).json({ error: "Duplicate media: This file has already been uploaded." });
+    }
     res.status(500).json({ error: e.message });
   }
 });

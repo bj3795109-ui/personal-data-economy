@@ -5,7 +5,7 @@ import { useAccount } from "wagmi";
 import Link from "next/link";
 import { ArrowLeft, Upload, FileJson, FolderUp, X, Image as ImageIcon, Video } from "lucide-react";
 import { useApiAuth } from "@/lib/useApiAuth";
-import { withAuthHeaders } from "@/lib/apiAuth";
+import { withAuthHeaders, setApiToken } from "@/lib/apiAuth";
 import { useToast } from "@/app/toast";
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
@@ -126,6 +126,11 @@ export default function VaultPage() {
           payload: payloadObj,
         }),
       });
+      if (res.status === 401) {
+        setApiToken(address, "");
+        toast.push({ kind: "error", title: "Session Expired", message: "Please click Encrypt again to re-authenticate." });
+        return;
+      }
       const data = await res.json();
       if (data.cid) {
         toast.push({
@@ -161,6 +166,11 @@ export default function VaultPage() {
         headers: withAuthHeaders(t),
         body: form,
       });
+      if (res.status === 401) {
+        setApiToken(address, "");
+        toast.push({ kind: "error", title: "Session Expired", message: "Please click Store again to re-authenticate." });
+        return;
+      }
       const data = await res.json();
       if (data.cid) {
         toast.push({

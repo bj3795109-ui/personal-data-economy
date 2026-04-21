@@ -1,4 +1,10 @@
-import "dotenv/config";
+import * as dotenv from "dotenv";
+import { fileURLToPath } from "url";
+import path from "path";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: path.resolve(__dirname, "../../.env") });
+
 import express from "express";
 import cors from "cors";
 import { authRouter } from "./routes/auth.js";
@@ -11,7 +17,7 @@ const app = express();
 const PORT = process.env.PORT || 4000;
 
 app.use(cors({ origin: process.env.WEB_ORIGIN || "http://localhost:3000" }));
-app.use(express.json());
+app.use(express.json({ limit: "15mb" }));
 
 app.use("/api/auth", authRouter);
 app.use("/api/did", didRouter);

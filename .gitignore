@@ -5,10 +5,8 @@ node_modules
 dist
 coverage
 .hardhat
-node_modules
 artifacts
 cache
-contracts/artifacts
-contracts/cache
-contracts/typechain-types
-.env
+backend/contracts/artifacts
+backend/contracts/cache
+backend/contracts/typechain-types

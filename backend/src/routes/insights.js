@@ -18,7 +18,11 @@ router.get("/:cid", requireAuth, async (req, res) => {
     if (!ok.ok) return res.status(403).json({ error: "Forbidden", reason: ok.reason });
   }
 
-  res.json(record.data);
+  if (record.data && record.data.kind === "structured") {
+    res.json(record.data.anonymized);
+  } else {
+    res.json(record.data);
+  }
 });
 
 export { router as insightsRouter };

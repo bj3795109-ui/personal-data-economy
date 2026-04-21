@@ -64,11 +64,17 @@ Copy the printed token and marketplace addresses into `.env` in the repo root (a
 ## Project Structure
 
 ```
-├── apps/
-│   ├── web/          # Next.js app (wallet connect, vault, marketplace UI)
-│   └── api/          # Express API (DID, data upload, anonymization, pricing)
-├── contracts/        # Solidity (DataMarketplace, MockERC20)
-├── package.json      # Workspace root
+├── frontend/             # Next.js app (wallet connect, vault, marketplace UI)
+│   └── src/
+│       ├── app/          # Pages: dashboard, vault, marketplace, company
+│       └── lib/          # Wagmi config, API auth, contract ABIs
+├── backend/              # Express API (DID, data upload, anonymization, pricing)
+│   ├── src/
+│   │   ├── routes/       # auth, data, did, insights, pricing
+│   │   ├── services/     # ai, anonymize, auth, chain, pii, storage
+│   │   └── middleware/   # auth middleware
+│   └── contracts/        # Solidity (DataMarketplace, MockERC20)
+├── package.json          # Workspace root
 └── README.md
 ```
 
